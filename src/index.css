@@ -1,0 +1,250 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #f4f6fb;
+    color: #0f172a;
+  }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Realistic Academic Object Keyframes */
+@keyframes float-drift-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(12px, -18px, 0) rotate(4deg);
+  }
+  66% {
+    transform: translate3d(-8px, -8px, 0) rotate(-3deg);
+  }
+}
+
+@keyframes float-drift-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-14px, -22px, 0) rotate(-6deg);
+  }
+}
+
+@keyframes float-drift-c {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  40% {
+    transform: translate3d(14px, 14px, 0) rotate(5deg);
+  }
+  80% {
+    transform: translate3d(-6px, -12px, 0) rotate(-4deg);
+  }
+}
+
+.animate-float-a {
+  animation: float-drift-a var(--float-duration, 16s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+.animate-float-b {
+  animation: float-drift-b var(--float-duration, 20s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+.animate-float-c {
+  animation: float-drift-c var(--float-duration, 18s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+@keyframes clock-minute {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes clock-hour {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes book-breathe {
+  0%, 100% {
+    transform: perspective(400px) rotateX(8deg) scaleY(1);
+  }
+  50% {
+    transform: perspective(400px) rotateX(18deg) scaleY(0.95);
+  }
+}
+
+@keyframes pencil-write {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(-18deg);
+  }
+  25% {
+    transform: translate(4px, -2px) rotate(-14deg);
+  }
+  50% {
+    transform: translate(8px, 0px) rotate(-20deg);
+  }
+  75% {
+    transform: translate(3px, 1px) rotate(-15deg);
+  }
+}
+
+@keyframes laptop-glow {
+  0%, 100% {
+    opacity: 0.78;
+    filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.35));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 14px rgba(99, 102, 241, 0.55));
+  }
+}
+
+@keyframes calendar-page-turn {
+  0%, 75%, 100% {
+    transform: perspective(500px) rotateX(0deg);
+    opacity: 1;
+  }
+  85% {
+    transform: perspective(500px) rotateX(-55deg);
+    opacity: 0.6;
+  }
+  92% {
+    transform: perspective(500px) rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-clock-minute {
+  transform-origin: 50% 50%;
+  animation: clock-minute 12s linear infinite;
+}
+
+.animate-clock-hour {
+  transform-origin: 50% 50%;
+  animation: clock-hour 72s linear infinite;
+}
+
+.animate-book-open {
+  animation: book-breathe 5.5s ease-in-out infinite;
+}
+
+.animate-pencil-write {
+  animation: pencil-write 3.4s ease-in-out infinite;
+}
+
+.animate-laptop-glow {
+  animation: laptop-glow 4s ease-in-out infinite;
+}
+
+.animate-calendar-turn {
+  transform-origin: top center;
+  animation: calendar-page-turn 7s ease-in-out infinite;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+/* Glassmorphism & Academic SaaS Surfaces */
+.glass-card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  box-shadow:
+    0 10px 30px -10px rgba(15, 23, 42, 0.08),
+    0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.input-glow {
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+.input-glow:focus {
+  border-color: #2563eb;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14), 0 4px 14px -4px rgba(37, 99, 235, 0.2);
+}
+
+.btn-gradient-primary {
+  background: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 55%, #6d28d9 100%);
+  box-shadow: 0 10px 24px -8px rgba(37, 99, 235, 0.5);
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+.btn-gradient-primary:hover {
+  box-shadow: 0 14px 28px -6px rgba(37, 99, 235, 0.6);
+  filter: brightness(1.05);
+}
+
+.btn-gradient-navy {
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #312e81 100%);
+  box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.45);
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+.btn-gradient-navy:hover {
+  box-shadow: 0 14px 28px -6px rgba(30, 27, 75, 0.55);
+  filter: brightness(1.08);
+}
+
+/* Pause CSS animations when tab is hidden */
+.animations-paused .animate-float-a,
+.animations-paused .animate-float-b,
+.animations-paused .animate-float-c,
+.animations-paused .animate-clock-minute,
+.animations-paused .animate-clock-hour,
+.animations-paused .animate-book-open,
+.animations-paused .animate-pencil-write,
+.animations-paused .animate-laptop-glow,
+.animations-paused .animate-calendar-turn {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-a,
+  .animate-float-b,
+  .animate-float-c,
+  .animate-clock-minute,
+  .animate-clock-hour,
+  .animate-book-open,
+  .animate-pencil-write,
+  .animate-laptop-glow,
+  .animate-calendar-turn,
+  .skeleton-shimmer {
+    animation: none !important;
+  }
+}
